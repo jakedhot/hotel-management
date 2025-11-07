@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <h1 class="display-3 fw-bold">Beach Paradise Rooms</h1>
+        <p class="lead">Wake up to the sound of waves and breathtaking ocean views</p>
+    </div>
+</div>
+
+<!-- Wave Divider -->
+<div class="wave-divider"></div>
+
+<!-- Rooms Section -->
+<div class="container mt-5">
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="card room-card">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">Find Your Perfect Beach Getaway</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Check-in Date</label>
+                            <input type="date" class="form-control" id="checkIn">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Check-out Date</label>
+                            <input type="date" class="form-control" id="checkOut">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Guests</label>
+                            <select class="form-control" id="guests">
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn beach-btn" onclick="checkAvailability()">
+                            Check Availability
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Rooms -->
+    <h2 class="text-center mb-5" style="color: white;">Available Rooms</h2>
+    
+    <div class="row" id="roomsContainer">
+        {% for room in rooms %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card room-card h-100">
+                {% if room.photo_url %}
+                <div class="room-image" style="background-image: url('{{ room.photo_url }}')"></div>
+                {% else %}
+                <div class="room-image" style="background-image: url('/static/images/default-room.jpg')"></div>
+                {% endif %}
+                
+                <div class="room-type-badge">{{ room.room_type|title }}</div>
+                
+                <div class="card-body">
+                    <h5 class="card-title">Room {{ room.room_number }}</h5>
+                    <p class="card-text">{{ room.description or "Luxurious accommodation with modern amenities" }}</p>
+                    
+                    <div class="amenities mb-3">
+                        <h6>🏖️ Amenities:</h6>
+                        <ul class="amenities-list">
+                            {% if room.amenities %}
+                                {% for amenity in room.amenities.split(',') %}
+                                <li>{{ amenity.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>Ocean View</li>
+                                <li>Free WiFi</li>
+                                <li>Air Conditioning</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>Capacity: {{ room.capacity }} guests</strong>
+                        </div>
+                        <div class="price-tag">
+                            ${{ "%.2f"|format(room.price_per_night) }}/night
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-transparent border-0">
+                    {% if current_user.is_authenticated and current_user.role == 'customer' %}
+                    <a href="{{ url_for('main.book_room', room_id=room.id) }}" class="btn beach-btn w-100">
+                        Book Now
+                    </a>
+                    {% elif not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.login') }}" class="btn beach-btn w-100">
+                        Login to Book
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="text-center text-white">
+                <h3>No rooms available at the moment</h3>
+                <p>Please check back later or contact us for availability.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- JavaScript for Availability Check -->
+<script>
+function checkAvailability() {
+    const checkIn = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkOut').value;
+    const guests = document.getElementById('guests').value;
+    
+    if (!checkIn || !checkOut) {
+        alert('Please select both check-in and check-out dates');
+        return;
+    }
+    
+    // Simple redirect to rooms page with filters (you can enhance this with AJAX)
+    window.location.href = `/api/check_availability?check_in=${checkIn}&check_out=${checkOut}&guests=${guests}`;
+}
+</script>
+
+<style>
+.room-image {
+    position: relative;
+}
+
+.room-type-badge {
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 0.8em;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+}
+
+.amenities-list li {
+    padding: 2px 0;
+}
+</style>
+{% endblock %}

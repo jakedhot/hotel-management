@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to Our Hotel</h1>
+    <p class="lead">Book your perfect stay with us today!</p>
+    <hr class="my-4">
+    <p>Enjoy luxurious accommodations and exceptional service.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('main.rooms') }}" role="button">View Rooms</a>
+    {% if not current_user.is_authenticated %}
+    <a class="btn btn-secondary btn-lg" href="{{ url_for('auth.register') }}" role="button">Register</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>Comfortable Rooms</h3>
+        <p>Choose from our variety of room types to suit your needs and budget.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Great Service</h3>
+        <p>Our staff is dedicated to making your stay memorable and comfortable.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Easy Booking</h3>
+        <p>Simple and secure online reservation system for your convenience.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+/* Beach Vibe Theme */
+:root {
+    --sand: #f4e4bc;
+    --ocean-blue: #0077be;
+    --light-blue: #87ceeb;
+    --sunset: #ff7e5f;
+    --white-sand: #f8f4e9;
+    --sea-green: #2a9d8f;
+    --coral: #ff6b6b;
+}
+
+body {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--ocean-blue) 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 119, 190, 0.1);
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 119, 190, 0.7), rgba(255, 126, 95, 0.7)),
+                url('/static/images/beach-bg.jpg') center/cover;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 0 0 30px 30px;
+}
+
+.room-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.room-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.room-image {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px 15px 0 0;
+}
+
+.room-type-badge {
+    background: var(--sunset);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.price-tag {
+    background: var(--sea-green);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.beach-btn {
+    background: linear-gradient(45deg, var(--sunset), var(--coral));
+    border: none;
+    border-radius: 25px;
+    padding: 10px 30px;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.beach-btn:hover {
+    transform: scale(1.05);
+    color: white;
+}
+
+.amenities-list {
+    list-style: none;
+    padding: 0;
+}
+
+.amenities-list li:before {
+    content: "🏖️ ";
+    margin-right: 8px;
+}
+
+.wave-divider {
+    height: 150px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23ffffff'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+}
+
+.admin-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.photo-upload {
+    border: 2px dashed var(--light-blue);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(135, 206, 235, 0.1);
+}

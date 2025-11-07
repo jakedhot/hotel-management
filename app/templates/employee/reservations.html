@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="admin-panel">
+        <h2 class="mb-4">All Reservations</h2>
+        
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Room</th>
+                        <th>Guest</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td>#{{ reservation.id }}</td>
+                        <td>Room {{ reservation.room.room_number }}</td>
+                        <td>{{ reservation.user.username }}</td>
+                        <td>{{ reservation.check_in }}</td>
+                        <td>{{ reservation.check_out }}</td>
+                        <td>${{ "%.2f"|format(reservation.total_price) }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if reservation.status == 'confirmed' %}bg-warning
+                                {% elif reservation.status == 'checked_in' %}bg-success
+                                {% elif reservation.status == 'checked_out' %}bg-info
+                                {% else %}bg-danger{% endif %}">
+                                {{ reservation.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if reservation.status == 'confirmed' %}
+                            <a href="{{ url_for('main.employee_check_in', reservation_id=reservation.id) }}" 
+                               class="btn btn-sm btn-success">Check In</a>
+                            {% elif reservation.status == 'checked_in' %}
+                            <a href="{{ url_for('main.employee_check_out', reservation_id=reservation.id) }}" 
+                               class="btn btn-sm btn-info">Check Out</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">No reservations found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

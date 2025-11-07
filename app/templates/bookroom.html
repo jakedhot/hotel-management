@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card room-card">
+                <div class="card-header text-center">
+                    <h3>Book Room {{ room.room_number }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% if room.photo_url %}
+                            <div class="room-image mb-3" style="background-image: url('{{ room.photo_url }}'); height: 300px; border-radius: 15px;"></div>
+                            {% else %}
+                            <div class="room-image mb-3" style="background-image: url('/static/images/default-room.jpg'); height: 300px; border-radius: 15px;"></div>
+                            {% endif %}
+                            
+                            <div class="room-info">
+                                <h5>{{ room.room_type|title }} Room</h5>
+                                <p>{{ room.description or "Luxurious accommodation with modern amenities" }}</p>
+                                <div class="price-tag d-inline-block">
+                                    ${{ "%.2f"|format(room.price_per_night) }}/night
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <form method="POST">
+                                {{ form.hidden_tag() }}
+                                
+                                <div class="mb-3">
+                                    {{ form.check_in.label(class="form-label") }}
+                                    {{ form.check_in(class="form-control") }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form.check_out.label(class="form-label") }}
+                                    {{ form.check_out(class="form-control") }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form.guests.label(class="form-label") }}
+                                    {{ form.guests(class="form-control") }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form.special_requests.label(class="form-label") }}
+                                    {{ form.special_requests(class="form-control", rows="3", placeholder="Any special requests? Early check-in, late check-out, etc.") }}
+                                </div>
+                                
+                                <div class="text-center">
+                                    {{ form.submit(class="btn beach-btn btn-lg") }}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

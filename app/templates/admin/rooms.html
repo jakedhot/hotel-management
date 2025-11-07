@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="admin-panel">
+        <h2 class="mb-4">🏝️ Room Management</h2>
+        
+        <!-- Add Room Form -->
+        <div class="card room-card mb-4">
+            <div class="card-header">
+                <h5>Add New Room</h5>
+            </div>
+            <div class="card-body">
+                <!-- CHANGE THE FORM ACTION HERE -->
+                <form method="POST" action="{{ url_for('main.admin_add_room') }}" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.room_number.label(class="form-label") }}
+                                {{ form.room_number(class="form-control") }}
+                                {% for error in form.room_number.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                {{ form.room_type.label(class="form-label") }}
+                                {{ form.room_type(class="form-control") }}
+                                {% for error in form.room_type.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                {{ form.price_per_night.label(class="form-label") }}
+                                {{ form.price_per_night(class="form-control") }}
+                                {% for error in form.price_per_night.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                {{ form.capacity.label(class="form-label") }}
+                                {{ form.capacity(class="form-control") }}
+                                {% for error in form.capacity.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.description.label(class="form-label") }}
+                                {{ form.description(class="form-control", rows="3") }}
+                                {% for error in form.description.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                {{ form.amenities.label(class="form-label") }}
+                                {{ form.amenities(class="form-control", rows="3", placeholder="WiFi, Ocean View, AC, Mini-bar, etc.") }}
+                                {% for error in form.amenities.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                {{ form.photo.label(class="form-label") }}
+                                <div class="photo-upload">
+                                    {{ form.photo(class="form-control") }}
+                                    <small class="text-muted">Upload room photo (JPG, PNG, GIF)</small>
+                                </div>
+                                {% for error in form.photo.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {{ form.submit(class="btn beach-btn") }}
+                </form>
+            </div>
+        </div>
+
+        <!-- Rooms List -->
+        <h4 class="mb-3">Existing Rooms</h4>
+        <div class="row">
+            {% for room in rooms %}
+            <div class="col-md-6 mb-4">
+                <div class="card room-card">
+                    {% if room.photo_url %}
+                    <div class="room-image" style="background-image: url('{{ room.photo_url }}'); height: 200px;"></div>
+                    {% else %}
+                    <div class="room-image" style="background-image: url('/static/images/default-room.jpg'); height: 200px;"></div>
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <h5 class="card-title">Room {{ room.room_number }}</h5>
+                        <p class="card-text">{{ room.description or "No description" }}</p>
+                        
+                        <div class="room-info">
+                            <strong>Type:</strong> {{ room.room_type|title }}<br>
+                            <strong>Price:</strong> ${{ "%.2f"|format(room.price_per_night) }}/night<br>
+                            <strong>Capacity:</strong> {{ room.capacity }} guests<br>
+                            <strong>Status:</strong> 
+                            <span class="badge {% if room.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ 'Available' if room.is_available else 'Occupied' }}
+                            </span>
+                        </div>
+                        
+                        {% if room.amenities %}
+                        <div class="mt-2">
+                            <strong>Amenities:</strong>
+                            <small class="text-muted">{{ room.amenities }}</small>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="btn-group w-100">
+                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                {{ 'Mark Occupied' if room.is_available else 'Mark Available' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <div class="text-center">
+                    <p>No rooms added yet. Add your first room above!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

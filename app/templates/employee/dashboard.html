@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Employee Dashboard</h1>
+            <p class="lead">Manage today's reservations and guest services</p>
+        </div>
+    </div>
+
+    <div class="wave-divider"></div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card room-card">
+                <div class="card-header">
+                    <h4>Today's Reservations</h4>
+                </div>
+                <div class="card-body">
+                    {% if reservations %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Room</th>
+                                    <th>Guest</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for reservation in reservations %}
+                                <tr>
+                                    <td>#{{ reservation.id }}</td>
+                                    <td>Room {{ reservation.room.room_number }}</td>
+                                    <td>{{ reservation.user.username }}</td>
+                                    <td>{{ reservation.check_in }}</td>
+                                    <td>{{ reservation.check_out }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if reservation.status == 'confirmed' %}bg-warning
+                                            {% elif reservation.status == 'checked_in' %}bg-success
+                                            {% else %}bg-info{% endif %}">
+                                            {{ reservation.status|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if reservation.status == 'confirmed' %}
+                                        <a href="{{ url_for('main.employee_check_in', reservation_id=reservation.id) }}" 
+                                           class="btn btn-sm btn-success">Check In</a>
+                                        {% elif reservation.status == 'checked_in' %}
+                                        <a href="{{ url_for('main.employee_check_out', reservation_id=reservation.id) }}" 
+                                           class="btn btn-sm btn-info">Check Out</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <h5>No reservations for today</h5>
+                        <p>All caught up! No check-ins or check-outs scheduled for today.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card room-card text-center">
+                <div class="card-body">
+                    <h5>📋 All Reservations</h5>
+                    <p>View all upcoming reservations</p>
+                    <a href="{{ url_for('main.employee_reservations') }}" class="btn beach-btn">View All</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card room-card text-center">
+                <div class="card-body">
+                    <h5>🛎️ Room Service</h5>
+                    <p>Manage service requests</p>
+                    <a href="#" class="btn beach-btn">View Requests</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card room-card text-center">
+                <div class="card-body">
+                    <h5>📊 Reports</h5>
+                    <p>View occupancy reports</p>
+                    <a href="#" class="btn beach-btn">View Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
