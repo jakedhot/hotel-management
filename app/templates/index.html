@@ -1,29 +1,456 @@
 {% extends "base.html" %}
 
-{% block content %}
-<div class="jumbotron">
-    <h1 class="display-4">Welcome to Our Hotel</h1>
-    <p class="lead">Book your perfect stay with us today!</p>
-    <hr class="my-4">
-    <p>Enjoy luxurious accommodations and exceptional service.</p>
-    <a class="btn btn-primary btn-lg" href="{{ url_for('main.rooms') }}" role="button">View Rooms</a>
-    {% if not current_user.is_authenticated %}
-    <a class="btn btn-secondary btn-lg" href="{{ url_for('auth.register') }}" role="button">Register</a>
-    {% endif %}
-</div>
+{% block title %}Welcome to Beach Paradise Hotel{% endblock %}
 
-<div class="row mt-5">
-    <div class="col-md-4">
-        <h3>Comfortable Rooms</h3>
-        <p>Choose from our variety of room types to suit your needs and budget.</p>
+{% block content %}
+<style>
+    /* Emergency fixes for homepage visibility */
+    .hero-section {
+        background: linear-gradient(135deg, rgba(0, 119, 190, 0.8), rgba(255, 126, 95, 0.7)) !important;
+        color: white;
+        padding: 120px 0;
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .min-vh-80 {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .beach-btn {
+        background: linear-gradient(45deg, #ff7e5f, #ff6b6b);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    .beach-btn:hover {
+        transform: scale(1.05);
+        color: white;
+    }
+
+    .room-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        margin-bottom: 20px;
+    }
+
+    .room-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .room-image {
+        height: 200px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    .price-tag {
+        background: #2a9d8f;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+    .wave-divider {
+        height: 100px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23ffffff'%3E%3C/path%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .bg-light {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    }
+
+    .bg-dark {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+    }
+
+    /* Text colors for better visibility */
+    .text-white {
+        color: white !important;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .text-dark {
+        color: #2c3e50 !important;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    /* Feature icons */
+    .feature-icon {
+        margin-bottom: 20px;
+    }
+
+    /* Testimonial styles */
+    .testimonial-avatar {
+        margin-bottom: 15px;
+    }
+
+    /* Responsive fixes */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 80px 0;
+        }
+        
+        .display-3 {
+            font-size: 2.5rem;
+        }
+        
+        .display-4 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-80">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold text-white mb-4">Escape to Beach Paradise</h1>
+                <p class="lead text-white mb-4">Where golden sands meet luxury accommodations and the ocean's melody welcomes you home.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('main.rooms') }}" class="btn beach-btn btn-lg">
+                        <i class="fas fa-bed me-2"></i>View Our Rooms
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <h3>Great Service</h3>
-        <p>Our staff is dedicated to making your stay memorable and comfortable.</p>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider"></div>
+
+<!-- Features Section -->
+<section id="features" class="py-5" style="background: linear-gradient(135deg, #0077be 0%, #0056b3 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold text-white mb-3">Why Choose Beach Paradise?</h2>
+            <p class="lead text-white">Experience unparalleled luxury and comfort</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card room-card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-umbrella-beach fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="card-title">Beachfront Location</h4>
+                        <p class="card-text">Wake up to stunning ocean views with direct access to pristine private beaches.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card room-card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-concierge-bell fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">Luxury Service</h4>
+                        <p class="card-text">24/7 concierge, room service, and personalized attention to make your stay perfect.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card room-card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-swimming-pool fa-3x text-info"></i>
+                        </div>
+                        <h4 class="card-title">Premium Amenities</h4>
+                        <p class="card-text">Infinity pools, spa services, fine dining, and world-class recreational facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <h3>Easy Booking</h3>
-        <p>Simple and secure online reservation system for your convenience.</p>
+</section>
+
+<!-- Room Preview Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold text-dark mb-3">Luxury Accommodations</h2>
+            <p class="lead text-muted">Choose from our exquisite room collection</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card room-card h-100">
+                    <div class="room-image" style="background: linear-gradient(45deg, #667eea, #764ba2);">
+                        <span>Ocean View Suite</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Ocean View Suite</h5>
+                        <p class="card-text">Breathtaking panoramic views of the Pacific Ocean with private balcony.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$299/night</span>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card room-card h-100">
+                    <div class="room-image" style="background: linear-gradient(45deg, #f093fb, #f5576c);">
+                        <span>Beachfront Villa</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Beachfront Villa</h5>
+                        <p class="card-text">Private villa with direct beach access and personal butler service.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$499/night</span>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card room-card h-100">
+                    <div class="room-image" style="background: linear-gradient(45deg, #4facfe, #00f2fe);">
+                        <span>Executive Suite</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Executive Suite</h5>
+                        <p class="card-text">Spacious suite with separate living area and premium business amenities.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$399/night</span>
+                            <span class="badge bg-warning">Limited</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card room-card h-100">
+                    <div class="room-image" style="background: linear-gradient(45deg, #43e97b, #38f9d7);">
+                        <span>Presidential Suite</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Presidential Suite</h5>
+                        <p class="card-text">Ultimate luxury with private pool, jacuzzi, and panoramic ocean views.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$899/night</span>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.rooms') }}" class="btn beach-btn btn-lg">
+                <i class="fas fa-search me-2"></i>View All Rooms
+            </a>
+        </div>
     </div>
-</div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold text-white mb-3">What Our Guests Say</h2>
+            <p class="lead text-white">Don't just take our word for it</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card room-card h-100">
+                    <div class="card-body text-center">
+                        <div class="testimonial-avatar mb-3">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <h5 class="card-title">Sarah Johnson</h5>
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"Absolutely breathtaking! The ocean view from our suite was worth every penny. The staff went above and beyond to make our anniversary special."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card room-card h-100">
+                    <div class="card-body text-center">
+                        <div class="testimonial-avatar mb-3">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <h5 class="card-title">Michael Chen</h5>
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"The perfect blend of luxury and comfort. The infinity pool overlooking the ocean was our favorite spot. Can't wait to return!"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card room-card h-100">
+                    <div class="card-body text-center">
+                        <div class="testimonial-avatar mb-3">
+                            <i class="fas fa-user-circle fa-3x text-muted"></i>
+                        </div>
+                        <h5 class="card-title">Emily Rodriguez</h5>
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="card-text">"Exceptional service and stunning accommodations. The spa treatments were rejuvenating, and the beachfront dining was unforgettable."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="display-5 fw-bold mb-3">Ready for Your Dream Vacation?</h3>
+                <p class="lead mb-4">Book your stay today and experience luxury like never before. Limited rooms available for the peak season.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.register') }}" class="btn beach-btn btn-lg me-3">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+                {% else %}
+                <a href="{{ url_for('main.rooms') }}" class="btn beach-btn btn-lg">
+                    <i class="fas fa-bed me-2"></i>Book Now
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact & Location Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h3 class="fw-bold text-white mb-4">📍 Find Us</h3>
+                <div class="card room-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Beach Paradise Hotel & Resort</h5>
+                        <p class="card-text">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            123 Ocean Boulevard<br>
+                            Malibu, California 90265<br>
+                            United States
+                        </p>
+                        <p class="card-text">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            +1 (555) 123-4567
+                        </p>
+                        <p class="card-text">
+                            <i class="fas fa-envelope text-info me-2"></i>
+                            info@beachparadise.com
+                        </p>
+                        <div class="mt-3">
+                            <h6>Operating Hours:</h6>
+                            <p class="mb-1">Front Desk: 24/7</p>
+                            <p class="mb-1">Check-in: 3:00 PM</p>
+                            <p class="mb-0">Check-out: 11:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <h3 class="fw-bold text-white mb-4">🌴 Resort Features</h3>
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-wifi text-primary me-3 fa-lg"></i>
+                            <span>Free WiFi</span>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-swimmer text-info me-3 fa-lg"></i>
+                            <span>Infinity Pool</span>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-spa text-success me-3 fa-lg"></i>
+                            <span>Luxury Spa</span>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-dumbbell text-warning me-3 fa-lg"></i>
+                            <span>Fitness Center</span>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-utensils text-danger me-3 fa-lg"></i>
+                            <span>Fine Dining</span>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-concierge-bell text-secondary me-3 fa-lg"></i>
+                            <span>24/7 Service</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

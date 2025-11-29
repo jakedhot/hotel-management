@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="admin-panel">
+        <h2 class="mb-4">👥 User Management</h2>
+        
+        <!-- Add User Form -->
+        <div class="card room-card mb-4">
+            <div class="card-header">
+                <h5>Add New User</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.admin_add_user') }}">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="role" class="form-label">Role</label>
+                                <select class="form-control" id="role" name="role" required>
+                                    <option value="customer">Customer</option>
+                                    <option value="employee">Employee</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn beach-btn">Add User</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users List -->
+        <h4 class="mb-3">Existing Users</h4>
+        <div class="row">
+            {% for user in users %}
+            <div class="col-md-6 mb-4">
+                <div class="card room-card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ user.username }}</h5>
+                        <p class="card-text">{{ user.email }}</p>
+                        
+                        <div class="user-info">
+                            <strong>Role:</strong> 
+                            <span class="badge 
+                                {% if user.role == 'admin' %}bg-danger
+                                {% elif user.role == 'employee' %}bg-warning
+                                {% else %}bg-info{% endif %}">
+                                {{ user.role|title }}
+                            </span><br>
+                            <strong>Joined:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}<br>
+                            <strong>Reservations:</strong> {{ user.reservations|length }}<br>
+                            <strong>Status:</strong> 
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="btn-group w-100">
+                            <button type="button" class="btn btn-sm btn-outline-primary" 
+                                    onclick="editUser({{ user.id }}, '{{ user.username }}', '{{ user.email }}', '{{ user.role }}')">
+                                Edit
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-warning dropdown-toggle" 
+                                    data-bs-toggle="dropdown">
+                                Role
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#" 
+                                       onclick="changeRole({{ user.id }}, 'admin')">
+                                        Make Admin
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" 
+                                       onclick="changeRole({{ user.id }}, 'employee')">
+                                        Make Employee
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" 
+                                       onclick="changeRole({{ user.id }}, 'customer')">
+                                        Make Customer
+                                    </a>
+                                </li>
+                            </ul>
+                            {% if user.id != current_user.id %}
+                            <button type="button" class="btn btn-sm btn-outline-danger" 
+                                    data-bs-toggle="modal" data-bs-target="#deleteModal{{ user.id }}">
+                                Delete
+                            </button>
+                            {% else %}
+                            <button type="button" class="btn btn-sm btn-outline-secondary" disabled>
+                                Delete
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Modal for User {{ user.id }} -->
+            {% if user.id != current_user.id %}
+            <div class="modal fade" id="deleteModal{{ user.id }}" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Delete User {{ user.username }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Are you sure you want to delete user {{ user.username }}?</p>
+                            <p class="text-danger"><strong>This action cannot be undone!</strong></p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <a href="{{ url_for('main.admin_delete_user', user_id=user.id) }}" 
+                               class="btn btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="col-12">
+                <div class="text-center">
+                    <p>No users found. Add your first user above!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm" method="POST">
+                    <div class="mb-3">
+                        <label for="edit_username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="edit_username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="edit_email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_role" class="form-label">Role</label>
+                        <select class="form-control" id="edit_role" name="role" required>
+                            <option value="customer">Customer</option>
+                            <option value="employee">Employee</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn beach-btn" onclick="submitEditForm()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentEditUserId = null;
+
+function editUser(userId, username, email, role) {
+    document.getElementById('edit_username').value = username;
+    document.getElementById('edit_email').value = email;
+    document.getElementById('edit_role').value = role;
+    currentEditUserId = userId;
+    
+    // Set form action
+    document.getElementById('editUserForm').action = `/admin/users/update/${userId}`;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('editUserModal')).show();
+}
+
+function submitEditForm() {
+    document.getElementById('editUserForm').submit();
+}
+
+function changeRole(userId, newRole) {
+    if (confirm(`Are you sure you want to change this user's role to ${newRole}?`)) {
+        window.location.href = `/admin/users/change_role/${userId}/${newRole}`;
+    }
+}
+</script>
+{% endblock %}

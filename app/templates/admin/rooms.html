@@ -111,15 +111,45 @@
                         {% endif %}
                     </div>
                     
-                    <div class="card-footer">
-                        <div class="btn-group w-100">
-                            <button class="btn btn-sm btn-outline-primary">Edit</button>
-                            <button class="btn btn-sm btn-outline-danger">Delete</button>
-                            <button class="btn btn-sm btn-outline-secondary">
-                                {{ 'Mark Occupied' if room.is_available else 'Mark Available' }}
-                            </button>
+                   <!-- In the room cards section, replace the card footer with this: -->
+<div class="card-footer">
+    <div class="btn-group w-100">
+        <a href="{{ url_for('main.admin_edit_room', room_id=room.id) }}" 
+           class="btn btn-sm btn-outline-primary">Edit</a>
+        <a href="{{ url_for('main.admin_toggle_room', room_id=room.id) }}" 
+           class="btn btn-sm btn-outline-warning">
+            {{ 'Mark Occupied' if room.is_available else 'Mark Available' }}
+        </a>
+        <button type="button" class="btn btn-sm btn-outline-danger" 
+                data-bs-toggle="modal" data-bs-target="#deleteModal{{ room.id }}">
+            Delete
+        </button>
+    </div>
+</div>
+
+                    <!-- Add delete modals for each room (at the bottom of the file) -->
+                    {% for room in rooms %}
+                    <!-- Delete Modal for Room {{ room.id }} -->
+                    <div class="modal fade" id="deleteModal{{ room.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Delete Room {{ room.room_number }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Are you sure you want to delete Room {{ room.room_number }}?</p>
+                                    <p class="text-danger"><strong>This action cannot be undone!</strong></p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <a href="{{ url_for('main.admin_delete_room', room_id=room.id) }}" 
+                                    class="btn btn-danger">Delete</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    {% endfor %}
                 </div>
             </div>
             {% else %}

@@ -53,5 +53,5 @@ class RoomForm(FlaskForm):
     amenities = TextAreaField('Amenities')
     photo = FileField('Room Photo', validators=[
         FileAllowed(['jpg', 'jpeg', 'png', 'gif'], 'Images only!')
-    ])  # ADD THIS FIELD
+    ])  # No DataRequired() - makes it optional
     submit = SubmitField('Add Room')

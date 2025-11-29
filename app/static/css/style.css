@@ -1,0 +1,546 @@
+/* Beach Vibe Theme */
+:root {
+    --sand: #f4e4bc;
+    --ocean-blue: #0077be;
+    --light-blue: #87ceeb;
+    --sunset: #ff7e5f;
+    --white-sand: #f8f4e9;
+    --sea-green: #2a9d8f;
+    --coral: #ff6b6b;
+    --nav-green: #2e8b57; /* Added green color for navbar text */
+}
+
+body {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--ocean-blue) 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FIXED: White navbar with green text */
+.navbar {
+    background: #ffffff !important; /* Pure white background */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 119, 190, 0.1);
+}
+
+/* FIXED: Navbar text colors - green and consistent */
+.navbar-brand {
+    font-weight: 600;
+    color: var(--nav-green) !important; /* Green color */
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: var(--nav-green) !important; /* Green color */
+}
+
+/* Remove hover color changes */
+.navbar-nav .nav-link:hover {
+    color: var(--nav-green) !important; /* Same green on hover */
+}
+
+/* Dropdown styles - keep green theme */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    padding: 10px 0;
+    background: #ffffff; /* White dropdown background */
+}
+
+.dropdown-item {
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+    color: var(--nav-green) !important; /* Green text */
+}
+
+.dropdown-item:hover {
+    background: rgba(46, 139, 87, 0.1) !important; /* Light green background on hover */
+    color: var(--nav-green) !important; /* Keep green text */
+    transform: translateX(5px);
+}
+
+/* Rest of your existing CSS remains the same */
+.hero-section {
+    background: linear-gradient(rgba(0, 119, 190, 0.7), rgba(255, 126, 95, 0.7)),
+                url('/static/images/beach-bg.jpg') center/cover;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 0 0 30px 30px;
+}
+
+.room-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.room-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.room-image {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px 15px 0 0;
+}
+
+.room-type-badge {
+    background: var(--sunset);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.price-tag {
+    background: var(--sea-green);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.beach-btn {
+    background: linear-gradient(45deg, var(--sunset), var(--coral));
+    border: none;
+    border-radius: 25px;
+    padding: 10px 30px;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.beach-btn:hover {
+    transform: scale(1.05);
+    color: white;
+}
+
+.amenities-list {
+    list-style: none;
+    padding: 0;
+}
+
+.amenities-list li:before {
+    content: "🏖️ ";
+    margin-right: 8px;
+}
+
+.wave-divider {
+    height: 150px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23ffffff'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+}
+
+.admin-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.photo-upload {
+    border: 2px dashed var(--light-blue);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(135, 206, 235, 0.1);
+}
+
+/* Table enhancements */
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 119, 190, 0.05);
+    transform: translateY(-1px);
+    transition: all 0.3s ease;
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Alert enhancements */
+.alert {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Table styles */
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+/* Background colors for cards */
+.bg-primary { background: linear-gradient(45deg, #0077be, #0056b3) !important; }
+.bg-success { background: linear-gradient(45deg, #28a745, #1e7e34) !important; }
+.bg-warning { background: linear-gradient(45deg, #ffc107, #e0a800) !important; }
+.bg-info { background: linear-gradient(45deg, #17a2b8, #138496) !important; }
+.bg-danger { background: linear-gradient(45deg, #dc3545, #c82333) !important; }
+
+/* Index Page Specific Styles */
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.feature-icon {
+    color: var(--ocean-blue);
+}
+
+.testimonial-avatar {
+    color: var(--light-blue);
+}
+
+/* Hero section enhancements */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0, 119, 190, 0.8), rgba(255, 107, 107, 0.6));
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Room image placeholders with gradients */
+.room-image {
+    height: 200px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Feature cards enhancement */
+.feature-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Testimonial styles */
+.testimonial-avatar i {
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-avatar i {
+    transform: scale(1.1);
+    color: var(--ocean-blue);
+}
+
+/* Price tag styles */
+.price-tag {
+    background: linear-gradient(45deg, var(--sea-green), var(--ocean-blue));
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+/* Section backgrounds */
+.bg-light {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .hero-section {
+        padding: 80px 0;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Feature icons animation */
+.feature-icon {
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* Button enhancements */
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+/* Badge styles */
+.badge {
+    font-size: 0.7em;
+    padding: 6px 10px;
+}
+
+/* Text shadow for better readability */
+.text-white {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.lead.text-white {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* FIX: Dropdown z-index issues */
+.navbar {
+    position: relative;
+    z-index: 1020;
+}
+
+.navbar .dropdown-menu {
+    z-index: 1050 !important; /* Higher than navbar */
+    position: absolute !important;
+}
+
+/* FIX: Dashboard white background - add proper colors */
+.dashboard-container {
+    background: linear-gradient(135deg, var(--white-sand) 0%, #ffffff 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.dashboard-header {
+    background: linear-gradient(to right, var(--ocean-blue), var(--sea-green));
+    color: white;
+    padding: 25px;
+    border-radius: 15px 15px 0 0;
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* FIX: Ensure dropdowns appear above all content */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    z-index: 1060 !important; /* Highest priority */
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+/* FIX: Navbar dropdown specific fixes */
+.navbar-nav .dropdown-menu {
+    z-index: 1070 !important; /* Even higher for navbar */
+}
+
+/* FIX: Make sure page content doesn't overlap dropdowns */
+.container.mt-4 {
+    position: relative;
+    z-index: 1010; /* Lower than dropdowns */
+}
+
+/* FIX: Admin panel improvements */
+.admin-panel {
+    background: linear-gradient(135deg, #ffffff 0%, var(--white-sand) 100%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* FIX: Table improvements for better readability */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.table th {
+    background: linear-gradient(to right, var(--ocean-blue), var(--sea-green));
+    color: white;
+    border: none;
+    padding: 15px;
+}
+
+.table td {
+    padding: 12px 15px;
+    border-color: #f0f0f0;
+}
+
+/* FIX: Button improvements */
+.beach-btn {
+    background: linear-gradient(45deg, var(--sunset), var(--coral));
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+}
+
+.beach-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.4);
+    color: white;
+}
+
+/* FIX: Card background colors */
+.room-card {
+    background: linear-gradient(135deg, #ffffff 0%, var(--white-sand) 100%);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* FIX: Alert improvements */
+.alert {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: var(--sea-green);
+}
+
+.alert-warning {
+    border-left-color: var(--sunset);
+}
+
+.alert-danger {
+    border-left-color: var(--coral);
+}
+
+.alert-info {
+    border-left-color: var(--ocean-blue);
+}
+
+/* FIX: Form controls */
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 0.2rem rgba(135, 206, 235, 0.25);
+}
+
+/* FIX: Badge improvements */
+.badge {
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+/* FIX: Make sure hero section doesn't interfere */
+.hero-section {
+    position: relative;
+    z-index: 1; /* Lower than dropdowns */
+}
+
+/* FIX: Modal z-index if you have modals */
+.modal {
+    z-index: 1080 !important;
+}
+
+.modal-backdrop {
+    z-index: 1070 !important;
+}
+/* EMERGENCY NAVBAR FIX - This will definitely work */
+nav.navbar {
+    background-color: #ffffff !important;
+}
+
+nav.navbar .navbar-brand,
+nav.navbar .nav-link,
+nav.navbar .dropdown-toggle {
+    color: #2e8b57 !important;
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .dropdown-toggle:hover {
+    color: #2e8b57 !important;
+    opacity: 0.8;
+}
+
+/* Fix dropdowns */
+nav.navbar .dropdown-menu {
+    background-color: #ffffff !important;
+}
+
+nav.navbar .dropdown-item {
+    color: #2e8b57 !important;
+}
+
+nav.navbar .dropdown-item:hover {
+    background-color: rgba(46, 139, 87, 0.1) !important;
+    color: #2e8b57 !important;
+}
+
+/* Fix mobile menu button */
+nav.navbar .navbar-toggler {
+    border-color: #2e8b57 !important;
+}
+
+nav.navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%232e8b57' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
